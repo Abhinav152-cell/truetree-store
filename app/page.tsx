@@ -156,7 +156,7 @@ export default function HomePage() {
 
 useEffect(() => {
   axios
-    .get("http://localhost:5000/api/products")
+    .get(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
 
     .then((res) => {
       setProducts(res.data);
@@ -262,7 +262,7 @@ const handleSignup = async () => {
   try {
 
     const response = await axios.post(
-      "http://localhost:5000/api/auth/signup",
+      `${process.env.NEXT_PUBLIC_API_URL}/api/auth/signup`,
       formData
     );
 
@@ -296,7 +296,7 @@ const handleLogin = async () => {
   try {
 
     const response = await axios.post(
-      "http://localhost:5000/api/auth/login",
+      `${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`,
       {
         email: formData.email,
         password: formData.password
@@ -356,7 +356,7 @@ async function handleCheckout() {
 
     const orderResponse =
       await axios.post(
-        "http://localhost:5000/create-order",
+        `${process.env.NEXT_PUBLIC_API_URL}/create-order`,
         {
           amount: totalPrice
         }
@@ -390,7 +390,7 @@ async function handleCheckout() {
           const orderRes =
             await axios.post(
 
-              "http://localhost:5000/api/orders/place",
+              `${process.env.NEXT_PUBLIC_API_URL}/api/orders/place`,
 
               {
                 amount: totalPrice,
@@ -416,7 +416,7 @@ async function handleCheckout() {
 
           await axios.post(
 
-            "http://localhost:5000/api/orders/payment-success",
+            `${process.env.NEXT_PUBLIC_API_URL}/api/orders/payment-success`,
 
             {
               orderId:

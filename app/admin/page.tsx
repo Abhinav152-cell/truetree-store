@@ -53,8 +53,8 @@ const startEdit =
 };
   const fetchData = () => {
     const token = localStorage.getItem("token");
-    axios.get("http://localhost:5000/api/products").then((res) => setProducts(res.data)).catch(()=>{});
-    axios.get("http://localhost:5000/api/orders/all", { headers: { Authorization: `Bearer ${token}` } })
+    axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/products`).then((res) => setProducts(res.data)).catch(()=>{});
+    axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/orders/all`, { headers: { Authorization: `Bearer ${token}` } })
       .then((res) => setOrders(res.data)).catch(()=>{});
   };
 
@@ -63,7 +63,7 @@ const startEdit =
   const updateStatus = async (orderId: number, tracking_status: string) => {
     try {
       const token = localStorage.getItem("token");
-      await axios.put(`http://localhost:5000/api/orders/update-status/${orderId}`, { tracking_status }, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.put(`${process.env.NEXT_PUBLIC_API_URL}/api/orders/update-status/${orderId}`, { tracking_status }, { headers: { Authorization: `Bearer ${token}` } });
       alert("Status Updated");
       fetchData();
     } catch (err: any) {
@@ -75,7 +75,7 @@ const startEdit =
   const addProduct = async () => {
     try {
       const token = localStorage.getItem("token");
-      await axios.post("http://localhost:5000/api/products/add", { name, price, image, category, description, about }, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api/products/add`, { name, price, image, category, description, about }, { headers: { Authorization: `Bearer ${token}` } });
       alert("Product Added");
       fetchData();
     } catch { alert("Add Failed"); }
@@ -84,7 +84,7 @@ const startEdit =
   const deleteProduct = async (id: number) => {
     try {
       const token = localStorage.getItem("token");
-      await axios.delete(`http://localhost:5000/api/products/delete/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/api/products/delete/${id}`, { headers: { Authorization: `Bearer ${token}` } });
       setProducts(products.filter(p => p.id !== id));
       alert("Product Deleted");
     } catch { alert("Delete Failed"); }
@@ -101,7 +101,7 @@ async()=>{
 
     await axios.put(
 
-      `http://localhost:5000/api/products/update/${editingId}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/api/products/update/${editingId}`,
 
       {
         name,
