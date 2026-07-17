@@ -1,15 +1,28 @@
 require("dotenv").config();
+const pool = require("./db");
+process.on("uncaughtException", (err) => {
+  console.error("UNCAUGHT EXCEPTION:", err);
+});
 
+process.on("unhandledRejection", (err) => {
+  console.error("UNHANDLED REJECTION:", err);
+});
+require("dotenv").config();
+console.log("A");
 console.log("Cloud Name:", process.env.CLOUDINARY_CLOUD_NAME);
 console.log("API Key:", process.env.CLOUDINARY_API_KEY);
 const express = require("express");
+console.log("B");
 const cors = require("cors");
+console.log("C");
 const Razorpay = require("razorpay");
-
+console.log("D");
 const productRoutes = require("./routes/productRoutes");
+console.log("E");
 const authRoutes = require("./routes/authRoutes");
+console.log("F");
 const orderRoutes = require("./routes/orderRoutes");
-
+console.log("G");
 const app = express();
 
 /* ================= MIDDLEWARE ================= */

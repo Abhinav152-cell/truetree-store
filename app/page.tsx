@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import axios from "axios";
 import Script from "next/script";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
@@ -120,6 +120,13 @@ export default function HomePage() {
 
   const [user, setUser] = useState<any>(null);
   const [cart, setCart] = useState<any[]>([]);
+  useEffect(() => {
+  const savedCart = localStorage.getItem("cart");
+
+  if (savedCart) {
+    setCart(JSON.parse(savedCart));
+  }
+}, []);
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   const [products, setProducts] = useState<any[]>([]);
@@ -155,6 +162,7 @@ export default function HomePage() {
 /* ================= FETCH PRODUCTS ================= */
 
 useEffect(() => {
+  console.log(process.env.NEXT_PUBLIC_API_URL);
   axios
     .get(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
 
@@ -226,6 +234,9 @@ useEffect(() => {
       ]);
     }
   }
+  useEffect(() => {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}, [cart]);
 
 /* ================= REMOVE FROM CART ================= */
 
@@ -365,7 +376,7 @@ async function handleCheckout() {
     const options = {
 
       key:
-        "rzp_test_T3YMPtdWw4KeIL",
+        process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
 
       amount:
         orderResponse.data.amount,
@@ -511,7 +522,7 @@ return (
 
   <a href="#products">Products</a>
 
-  <a href="#about">About</a>
+  <a href="/about">About</a>
 
   <a href="#contact">Contact</a>
 
@@ -719,15 +730,17 @@ return (
 
           <div className="grid md:grid-cols-3 gap-10">
             {products.map((product) => (
-              <div
-                key={product.id}
-                className="bg-white rounded-[40px] p-8 shadow-xl hover:scale-105 transition duration-300"
-              >
+  <Link
+    key={product.id}
+    href={`/product/${product.id}`}
+    className="block"
+  >
+    <div className="bg-white rounded-[40px] p-8 shadow-xl hover:scale-105 transition duration-300 cursor-pointer">
                 {/* IMAGE */}
 
                 <div className="h-[320px] flex items-center justify-center">
                   <img
-                    src={product.image}
+                    src={`${process.env.NEXT_PUBLIC_API_URL}${product.image}`}
                     alt={product.name}
                     className="h-full object-contain"
                   />
@@ -750,12 +763,16 @@ return (
                 {/* BUTTON */}
 
                 <button
-                  onClick={() => addToCart(product)}
-                  className="mt-6 bg-black text-white px-6 py-3 rounded-full hover:bg-[#79c707] transition"
-                >
-                  Add To Cart
-                </button>
+            onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            addToCart(product);
+              }}
+             >
+  Add To Cart
+</button>
               </div>
+              </Link>
             ))}
           </div>
         </div>
